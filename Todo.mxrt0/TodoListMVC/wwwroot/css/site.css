@@ -1,0 +1,419 @@
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Verdana, Arial, sans-serif;
+    background: linear-gradient(180deg, #f5faff, #e0f0ff);
+}
+
+#main-header {
+    background: linear-gradient(90deg, #43e97b, #38f9d7);
+    color: #235e5e;
+    text-align: center;
+    padding: 1rem;
+    width: 35%;
+    margin: 0 0 1rem 0;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+
+#new-todo-input, #date-input {
+    display: block;
+    margin: 1rem auto;
+    padding: 0.2rem;
+    text-align: center;
+    display: block;
+    width: 30%;
+    padding: 0.65rem 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background: linear-gradient(to bottom, #ffffff, #f7f7f7);
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    box-sizing: border-box;
+}
+
+    #new-todo-input:focus, #date-input:focus {
+        border-color: #4facfe;
+        outline: 0;
+        box-shadow: 0 0 6px rgba(79,172,254,0.4);
+    }
+
+#date-input {
+    padding: 0.5rem 0.75rem;
+    margin-top: 1px;
+    width: 12%;
+}
+
+#add-btn {
+    display: block;
+    margin: 0.5rem auto;
+    background: linear-gradient(145deg, #28a745, #20c15c);
+    color: #f0f0f0;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+#add-btn:hover {
+    background: linear-gradient(145deg, #20c15c, #28a745);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+
+#tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 400px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+    #tasks li {
+        background: linear-gradient(135deg, #bcf3f0, #f0f8ff);
+        padding: 1rem 1.5rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        font-size: 1.3rem;
+        min-width: 250px;
+        max-width: 450px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+
+
+
+.edit-btn {
+    background: linear-gradient(145deg, #007bff, #339dff);
+}
+
+.edit-btn:hover {
+    background: linear-gradient(145deg, #339dff, #007bff);
+}
+
+.edit-input {
+    font-size: 1rem;
+    text-align: center;
+    background-color: #fff;
+    background: linear-gradient(to bottom, #ffffff, #f7f7f7);
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.edit-input:focus {
+    border-color: #4facfe;
+    outline: 0;
+    box-shadow: 0 0 6px rgba(79,172,254,0.4);
+}
+
+.delete-btn {
+    background: linear-gradient(145deg, #dc3545, #e4606d);
+}
+
+.delete-btn:hover {
+    background: linear-gradient(145deg, #e4606d, #dc3545);
+}
+
+.save-btn {
+    background: linear-gradient(145deg, #28a745, #20c15c);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.3rem;
+    font-weight: 600;
+    transition: background 0.3s
+}
+
+.save-btn:hover {
+    background: linear-gradient(145deg, #20c15c, #28a745);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+
+.task-buttons {
+    
+    display: flex;
+    flex-shrink: 0;
+    width: 100%;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.task-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    margin-right: 5px;
+    text-align: center;
+}
+
+.task-buttons button {
+    font-size: 0.9rem;
+    border: none;
+    margin-left: 10px;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 8px 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    color: #f0f0f0;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.task-buttons button:hover {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+
+#error-message, .error-span {
+    color: crimson;
+    font: bold;
+}
+
+.error-span {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.success-span {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    color: green;
+}
+
+label[for="date-input"], #calendar-text {
+    color: #333;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    user-select: none;
+}
+
+input, button {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+}
+
+#tasks-header {
+    display: inline-block;
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    color: #1c2d48;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    margin: 8px 0 18px;
+    text-align: center;
+    width: 100px;
+}
+#tasks-header, #main-header, label {
+    user-select: none;
+    -webkit-user-select: none;
+}
+.task-separator {
+    width: 60%;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #82cfff, #b0e5ff);
+    opacity: 0.7;
+    margin: 20px 0;
+}
+
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.btn-icon-large {
+    width: 22px;
+    height: 22px;
+}
+
+li.done {
+    opacity: 0.7;
+    background: linear-gradient(to left, #e6ffe6, #f7fff7);
+    border-color: #b5e6b5;
+    transition: all 0.4s ease;
+}
+li.done button {
+    opacity: 0.9;
+}
+li.done .task-text {
+  text-decoration: line-through;
+  color: #777;
+}
+
+.done.animate {
+   animation: taskComplete 0.5s ease forwards;
+ }
+
+@keyframes taskComplete {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+button:disabled {
+    opacity: 0.9;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    width: 250px;
+    background-color: #235e5e;
+    border-radius: 25px;
+    padding: 6px 12px;
+    margin: 3px 0 8px 0;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+    .search-container:hover {
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        transform: translateY(-1px);
+    }
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: none;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #fff;
+    
+    transition: background 0.2s;
+}
+
+.search-input:focus {
+        background-color: rgba(255,255,255,0.3);
+}
+
+    .search-input::placeholder {
+        color: rgba(255,255,255,1);
+    }
+
+
+.search-btn {
+    border: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: none;
+    box-shadow: none;
+    cursor: default;
+    font-size: 18px;
+    color: #fff;
+    margin-left: 25px;
+    padding: 0;
+    line-height: 1;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.search-btn:hover {
+        color: #ffd700;
+        transform: scale(1.1);
+}
+
+#calendar-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 2px;
+    margin-bottom: 0;
+    font-family: sans-serif;
+    text-align: center;
+    width: 10%;
+    min-width: 0;
+    align-self: center;
+}
+
+.calendar-day {
+    padding: 8px;
+    background-color: #b5d6f3;
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: center;
+}
+.calendar-day .empty {
+
+}
+
+    .calendar-day:hover {
+        background-color: #b2ebf2;
+    }
+
+    .calendar-day.selected {
+        background-color: #4fc3f7;
+        color: white;
+    }
+
+.reset-btn {
+    background-color: #4fc1ed;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.reset-btn:hover {
+    transform: scale(1.05);
+    
+}
+
